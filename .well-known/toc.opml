@@ -1,0 +1,23 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+	<head>
+		<title>{{ site.name }}</title>
+		<dateModified>{{ site.time | date_to_rfc822 }}</dateModified>
+		<ownerName>meri-imperiumi</ownerName>
+		</head>
+	<body>{% capture site_url %}{{ site.url }}{{ site.baseurl }}{% endcapture -%}
+{% if site_url == "" %}{% assign site_url = "https://lille-oe.de" %}{% endif -%}
+{% assign sorted_years = site.years | reverse -%}
+{% assign sorted_logs = site.logs | sort: "created" | reverse -%}
+{% for year in sorted_years -%}
+{% assign current_year = year.year | append: "" %}
+		<outline text="{{ year.year }}" type="calendarYear" name="{{ year.year }}">{% for post in sorted_logs -%}
+{% assign post_year = post.created | date: "%Y" -%}
+{% if post_year == current_year %}
+			<outline text="{{ post.created | date: "%Y-%m-%d" }}: {{ post.title | xml_escape }}" type="link" url="{{ site_url }}{{ post.url }}" />{% endif -%}
+{% endfor -%}
+		</outline>{% endfor %}
+	</body>
+	</opml>

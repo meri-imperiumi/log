@@ -14,6 +14,10 @@
     {% endif %}
     <link rel="alternate" type="application/rss+xml" href="{{ site.baseurl }}/rss.xml" title="{{ site.name }} feed">
     <link rel="icon" type="image/png" href="{{ site.baseurl }}/style/favicon.png">
+    {% assign source_ext = page.path | split: "." | last %}
+    {% if source_ext == "md" %}
+    <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/meri-imperiumi/log/main/{{ page.path }}">
+    {% endif %}
     <meta name="google-site-verification" content="Nng4HTYv8aPQTVA-Yf3gMB1uJM5TbJ5EmyBWZFnJE-8">
     <meta property="og:title" content="{{ page.title }}">
     {% capture site_url %}{{ site.url }}{{ site.baseurl }}{% endcapture %}

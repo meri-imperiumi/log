@@ -27,6 +27,8 @@ collections:
     output: false
   videos:
     output: false
+include:
+  - .well-known
 exclude:
   - fetchais.mjs
   - .github
