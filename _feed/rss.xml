@@ -1,9 +1,17 @@
 ---
+# RSS 2.0 feed with source:markdown items (https://source.scripting.com).
+# Lives in the feed collection, which must stay declared BEFORE the logs
+# collection in _config.yml: collections render in declaration order, so
+# this document still sees post.content as raw Markdown. markdownify
+# regenerates the HTML description from it.
+layout: none
+permalink: /rss.xml
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:source="http://source.scripting.com/">
   <channel>
     {% capture site_url %}{{ site.url }}{{ site.baseurl }}{% endcapture %}
+    {% capture md_prefix %}]({{ site_url }}/{% endcapture %}
     <title>{{ site.name }}</title>
     <description>{{ site.description }}</description>
     <link>{{ site_url }}</link>
@@ -17,7 +25,8 @@
       {% assign post_id = post.created | date: "%Y%m%d" %}
       {% capture post_url %}{{ site_url }}{{ post.url }}{% endcapture %}
       <title>{{ post.created | date: "%Y-%m-%d" }} - {{ post.title }}</title>
-      <description>{{ post.content | replace: 'img src="..', 'img src="https://meri-imperiumi.github.io/log'| replace: 'https://meri-imperiumi.github.io/log',site_url| xml_escape }}</description>
+      <description>{{ post.content | markdownify | replace: 'img src="..', 'img src="https://meri-imperiumi.github.io/log'| replace: 'https://meri-imperiumi.github.io/log',site_url| xml_escape }}</description>
+      <source:markdown>{{ post.content | replace: '](../', md_prefix | xml_escape }}</source:markdown>
       <pubDate>{{ post.created | date_to_rfc822 }}</pubDate>
       <link>{{ post_url }}</link>
       <guid isPermaLink="true">{{ post_url }}</guid>
